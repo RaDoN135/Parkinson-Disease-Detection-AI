@@ -1,98 +1,103 @@
-# Parkinson-Diagnosis-AI
+<div align="center">
 
-*Multimodal Parkinson Detection using Voice and MRI Data*
+# Parkinson’s Disease Detection | Voice & MRI AI
 
-## 🧠 Overview
+**Comparative machine learning and deep learning for neurological disease classification**
 
-This project implements multiple AI models to detect Parkinson's disease using a *multimodal approach* combining *structured voice data* and *MRI brain images*. The project leverages deep learning (PyTorch) and advanced gradient boosting methods (CatBoost, LightGBM, XGBoost) for high-accuracy classification.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-007F86?style=flat-square)
+![Medical Imaging](https://img.shields.io/badge/Medical%20Imaging-334155?style=flat-square)
 
-## 🗂 Project Structure
+Academic AI project · 2025
 
+</div>
 
-Parkinson-Diagnosis-AI/
-├── data/                      # Voice features & image folders
-├── models/                    # Saved trained models
-├── notebooks/                 # Jupyter notebooks for training & evaluation
-├── src/                       # Python scripts for model training & evaluation
-│   ├── EfficientNetB0_Model_GPU_Graph_Final.py
-│   ├── ResNet50_Model_GPU_Graph_Final.py
-│   ├── ImageDataGenerator_Model_GPU_Graph_Final.py
-│   ├── CatBoost Model.py
-│   ├── XGBoost Model.py
-│   └── LightGBM  Model.py
-├── requirements.txt
-└── README.md
+## Overview
 
+This project explores Parkinson's disease classification through two complementary data modalities: structured acoustic voice features and brain MRI images. Six independently trained classifiers are compared to investigate the capabilities of gradient boosting and convolutional neural networks in neurological disease research.
 
-## 📊 Dataset
+The repository contains separate modality-specific experiments; it does not implement a fused multimodal classifier.
 
-- *MRI Images:* Brain scans preprocessed to size 128x128.
-- *Voice Data:* Structured features like Jitter, Shimmer, NHR, PPE from parkinsons.data dataset.
-- *Sample distribution:*  
-  - 8,415 healthy  
-  - 22,856 Parkinson’s
+## Experimental workflow
 
-## 🔧 Installation
+```mermaid
+flowchart LR
+    A[Voice features] --> B[Gradient boosting]
+    C[MRI images] --> D[Convolutional networks]
+    B --> E[Classification evaluation]
+    D --> E
+```
 
-bash
-git clone https://github.com/Leemc7/Parkinson-Diagnosis-AI.git
-cd Parkinson-Diagnosis-AI
-pip install -r requirements.txt
+## Reported model performance
 
+| Modality | Model | Reported accuracy |
+| :--- | :--- | ---: |
+| Voice | XGBoost | **94.87%** |
+| Voice | CatBoost | **94.87%** |
+| Voice | LightGBM | 92.31% |
+| MRI | EfficientNet-B0 | **88.55%** |
+| MRI | Simple CNN | 82.79% |
+| MRI | ResNet50 | 79.08% |
 
-## 🚀 How to Run
+These values were documented in the original project README. Training outputs and datasets are not committed, so the values have not been independently reproduced. Different datasets and evaluation splits mean the modalities should not be compared as a controlled head-to-head benchmark.
 
-### 📁 Voice-based models:
+## Repository guide
 
-bash
-python "src/XGBoost Model.py"
-python "src/LightGBM  Model.py"
-python "src/CatBoost Model.py"
+| File | Purpose |
+| :--- | :--- |
+| [EfficientNet-B0](EfficientNetB0_Model_GPU_Graph_Final.py) | MRI classification with EfficientNet |
+| [ResNet50](ResNet50_Model_GPU_Graph_Final.py) | MRI classification with ResNet |
+| [Simple CNN](ImageDataGenerator_Model_GPU_Graph_Final.py) | Custom CNN and image transformations |
+| [XGBoost](XGBoost%20Model.py) | Voice-feature classification |
+| [LightGBM](LightGBM%20%20Model.py) | Voice-feature classification |
+| [CatBoost](CatBoost%20Model.py) | Voice-feature classification |
 
+Voice models read features including jitter, shimmer and other acoustic measures from `parkinsons.data`. MRI scripts use PyTorch image-folder datasets, training/validation metrics, confusion matrices and saved model weights.
 
-### 🖼 MRI-based models (requires GPU):
+## Getting started
 
-bash
-python "src/EfficientNetB0_Model_GPU_Graph_Final.py"
-python "src/ResNet50_Model_GPU_Graph_Final.py"
-python "src/ImageDataGenerator_Model_GPU_Graph_Final.py"
+```bash
+git clone https://github.com/RaDoN135/AI_Project.git
+cd AI_Project
+python -m venv .venv
+```
 
+Activate the environment, then install the dependencies appropriate to the selected experiment.
 
-Each script trains and evaluates the model, and saves:
-- Accuracy metrics
-- F1-scores
-- Confusion matrix images
-- Trained model weights (.pth)
+```bash
+pip install numpy pandas scikit-learn xgboost lightgbm catboost
+pip install torch torchvision efficientnet-pytorch pillow matplotlib seaborn
+```
 
-## 🧪 Models and Performance
+For a compatible CUDA installation, use the instructions for your hardware from PyTorch.
 
-| Model            | Input Type     | Accuracy (%) |
-|------------------|----------------|--------------|
-| EfficientNetB0   | MRI            | 88.55%       |
-| SimpleCNN        | MRI            | 82.79%       |
-| ResNet50         | MRI            | 79.08%       |
-| XGBoost          | Voice Features | 94.87%       |
-| LightGBM         | Voice Features | 92.31%       |
-| CatBoost         | Voice Features | 94.87%       |
+Place the voice dataset in the working directory before running:
 
-## 📈 Architecture Summary
+```bash
+python "XGBoost Model.py"
+python "LightGBM  Model.py"
+python "CatBoost Model.py"
+```
 
-- *Image Models:* CNN-based deep learning using PyTorch and EfficientNet.
-- *Voice Models:* Structured data classification using boosting algorithms.
-- *Ensemble potential:* Combination of predictions can further enhance diagnostic accuracy.
+For MRI experiments, obtain the authorized image dataset and adjust the existing local dataset, output and sample-image paths inside the relevant script. The original scripts use machine-specific paths.
 
-## 📌 Limitations & Future Work
+```bash
+python EfficientNetB0_Model_GPU_Graph_Final.py
+python ResNet50_Model_GPU_Graph_Final.py
+python ImageDataGenerator_Model_GPU_Graph_Final.py
+```
 
-- MRI data size is limited – potential to improve via augmentation or access to 3D scans.
-- Voice features are static – future versions could use time-series or raw audio with RNNs.
-- Integrating clinical metadata (age, gender, UPDRS) could further improve accuracy.
+The repository does not include the datasets, trained weights or a pinned dependency environment.
 
-## 📄 License
+## Limitations & responsible use
 
-This project *does not have an open-source license*.  
-Use of the code, data or models is *not permitted* without the author’s explicit permission.
+The voice scripts use stratified row-level train/test splitting; subject-independent validation is needed if recordings repeat across individuals. MRI dataset provenance and patient-level separation require verification before clinical interpretation. This is an educational research project, not a validated diagnostic system.
 
-## 👤 Author
+## Project context & rights
 
-Developed by RaDoN135 | 2025  
-Course: Introduction to Artificial Intelligence – Parkinson’s Disease Detection Project
+Introduction to Artificial Intelligence · Parkinson’s Disease Detection Project (2025).
+
+No open-source license has been granted. Contact the respective rights holders for reuse permission.
+
+[GitHub profile](https://github.com/RaDoN135)
